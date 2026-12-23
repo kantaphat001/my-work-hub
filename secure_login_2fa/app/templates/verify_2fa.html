@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}ยืนยันความปลอดภัยสองชั้น (2FA) | SecureAuth Guard{% endblock %}
+{% block body %}
+<div class="page-center">
+  <div class="card card-sleek">
+    <div class="brand">
+      <div class="shield-badge">QR</div>
+      <div>
+        <h1>ยืนยันความปลอดภัยสองชั้น (2FA)</h1>
+        <p class="subtitle">บัญชี: <strong>{{ username }}</strong></p>
+      </div>
+    </div>
+
+    {% if error %}
+      <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+
+    <p class="subtitle">
+      1. ใช้กล้องมือถือสแกน QR Code ด้านล่าง (ใน Wi-Fi เดียวกัน) เพื่อเปิดหน้ายืนยันบนมือถือ
+    </p>
+
+    <div id="qr-2fa-panel" data-cid="{{ qr_cid }}" data-expires="{{ qr_expires_in }}">
+      <div class="qr-wrapper">
+        <div class="qr-box">
+          <img src="{{ qr_image_uri }}" alt="2FA Mobile Confirmation QR Code" width="205" height="205">
+        </div>
+      </div>
+
+      <div class="match-box">
+        <span>เลขยืนยันตรงกันบนมือถือ:</span>
+        <strong class="match-code mono">{{ qr_match_code }}</strong>
+      </div>
+
+      <div id="qr-status-pill" class="alert alert-info">
+        รอการสแกนจากมือถือ (<span id="qr-countdown">{{ qr_expires_in }}</span> วินาที)
+      </div>
+
+      <form id="qr-complete-form" method="post" action="/2fa/complete">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="cid" value="{{ qr_cid }}">
+      </form>
+
+      <form id="qr-rejected-form" method="post" action="/2fa/rejected">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      </form>
+    </div>
+
+    <div class="form-gap">
+      <a href="/verify-2fa" class="btn btn-secondary btn-full">สร้าง QR Code ใหม่</a>
+    </div>
+
+    <details class="backup-fallback">
+      <summary>ไม่มีมือถืออยู่ใกล้? ใช้รหัสสำรองฉุกเฉิน (Backup Code)</summary>
+      <form method="post" action="/verify-2fa" autocomplete="off" class="backup-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="form-group">
+          <label for="backup_code">กรอกรหัสสำรอง (เช่น XXXX-XXXX)</label>
+          <input type="text" id="backup_code" name="backup_code" class="otp-input" maxlength="12" placeholder="XXXX-XXXX" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">ยืนยันด้วยรหัสสำรอง</button>
+      </form>
+    </details>
+
+    <div class="footer-links">
+      <form method="post" action="/logout" class="inline-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit" class="btn btn-secondary">ยกเลิกและออกจากระบบ</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

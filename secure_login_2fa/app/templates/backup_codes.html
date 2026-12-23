@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Backup Recovery Codes | SecureAuth Guard{% endblock %}
+{% block body %}
+<div class="page-center">
+  <div class="card">
+    <div class="brand">
+      <div class="shield-badge">KEY</div>
+      <div>
+        <h1>รหัสกู้คืนฉุกเฉิน (Backup Codes)</h1>
+        <p class="subtitle">บัญชี: <strong>{{ username }}</strong></p>
+      </div>
+    </div>
+
+    <div class="alert alert-warn">
+      กรุณาเก็บรหัสเหล่านี้ไว้ในที่ปลอดภัย รหัสแต่ละชุดใช้ได้เพียง <strong>1 ครั้ง</strong> เท่านั้น และจะไม่แสดงซ้ำอีก
+    </div>
+
+    <div class="codes-grid">
+      {% for code in backup_codes %}
+        <div class="code-chip">{{ code }}</div>
+      {% endfor %}
+    </div>
+
+    <a href="{{ next_url | default('/dashboard') }}" class="btn btn-primary btn-full">ฉันเก็บรหัสไว้แล้ว — ไปหน้าถัดไป</a>
+  </div>
+</div>
+{% endblock %}

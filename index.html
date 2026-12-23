@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="th" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>นายกัณตพัฒน์ กระปุกทอง - แฟ้มจัดเก็บงานและโปรเจกต์</title>
+    
+    <!-- Google Fonts: Prompt สำหรับภาษาไทยที่สวยงามและอ่านง่าย -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            300: '#a5b4fc',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS สำหรับ Glassmorphism, Scrollbar และ Animation -->
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* พื้นหลัง Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .dark .glass {
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .dark .glass-card {
+            background: rgba(30, 41, 59, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+        }
+        .dark .glass-card:hover {
+            border-color: rgba(99, 102, 241, 0.4);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.35), 0 8px 10px -6px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.4);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.7);
+        }
+
+        /* Toast Animation */
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        .toast-enter {
+            animation: slideInRight 0.3s ease forwards;
+        }
+        .toast-exit {
+            animation: fadeOut 0.3s ease forwards;
+        }
+
+        /* Line clamp สำหรับข้อความยาว */
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen overflow-x-hidden selection:bg-primary-500 selection:text-white">
+
+    <!-- แสงสีตกแต่งพื้นหลัง (Ambient Blobs) -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-indigo-400/20 dark:bg-indigo-600/15 blur-3xl"></div>
+        <div class="absolute top-1/3 -right-32 w-96 h-96 rounded-full bg-purple-400/20 dark:bg-purple-600/15 blur-3xl"></div>
+        <div class="absolute -bottom-32 left-1/3 w-96 h-96 rounded-full bg-sky-400/20 dark:bg-sky-600/15 blur-3xl"></div>
+    </div>
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-30 hidden lg:hidden transition-opacity"></div>
+
+    <!-- Layout หลัก -->
+    <div class="flex min-h-screen">
+
+        <!-- ==================== SIDEBAR ==================== -->
+        <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 glass flex flex-col justify-between transition-transform duration-300 -translate-x-full lg:translate-x-0 shrink-0">
+            <div class="p-5 flex flex-col h-full overflow-y-auto">
+                <!-- โลโก้และชื่อระบบ -->
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/30">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 class="font-bold text-lg leading-tight tracking-tight">My Work Hub</h1>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">แฟ้มจัดเก็บงาน & โปรเจกต์</p>
+                        </div>
+                    </div>
+                    <!-- ปุ่มปิด Sidebar บนมือถือ -->
+                    <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-slate-200/60 dark:hover:bg-slate-800">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+
+                <!-- ปุ่มเพิ่มงานใหม่ -->
+                <button onclick="openWorkModal()" class="w-full py-3 px-4 mb-6 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-medium shadow-lg shadow-indigo-500/25 flex items-center justify-center gap-2 transition-all active:scale-95">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                    <span>เพิ่มงานใหม่</span>
+                </button>
+
+                <!-- เมนูกรองด่วน -->
+                <div class="mb-6">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3 mb-2">เมนูหลัก</p>
+                    <nav class="space-y-1">
+                        <button onclick="setQuickFilter('all')" id="nav-all" class="sidebar-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
+                            <span class="flex items-center gap-3">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                                งานทั้งหมด
+                            </span>
+                            <span id="count-all" class="text-xs px-2 py-0.5 rounded-full bg-slate-200/80 dark:bg-slate-800 font-semibold">0</span>
+                        </button>
+                        <button onclick="setQuickFilter('pinned')" id="nav-pinned" class="sidebar-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
+                            <span class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path></svg>
+                                ปักหมุดไว้
+                            </span>
+                            <span id="count-pinned" class="text-xs px-2 py-0.5 rounded-full bg-slate-200/80 dark:bg-slate-800 font-semibold">0</span>
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- รายการหมวดหมู่ -->
+                <div class="flex-1">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3 mb-2">หมวดหมู่</p>
+                    <nav id="categoryNav" class="space-y-1">
+                        <!-- Render ด้วย JS -->
+                    </nav>
+                </div>
+
+                <!-- ปุ่มสำรองและนำเข้าข้อมูล -->
+                <div class="pt-4 mt-4 border-t border-slate-200/70 dark:border-slate-800 space-y-2">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-1 mb-1">จัดการข้อมูล</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="exportData()" class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/80 dark:hover:bg-slate-700 transition-colors" title="ดาวน์โหลดไฟล์สำรอง JSON">
+                            <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                            Export
+                        </button>
+                        <button onclick="document.getElementById('importFileInput').click()" class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/80 dark:hover:bg-slate-700 transition-colors" title="นำเข้าข้อมูลจากไฟล์ JSON">
+                            <svg class="w-4 h-4 text-sky-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                            Import
+                        </button>
+                        <input type="file" id="importFileInput" accept=".json" class="hidden" onchange="importData(event)">
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ==================== MAIN CONTENT ==================== -->
+        <main class="flex-1 flex flex-col min-w-0">
+            
+            <!-- Header ด้านบน -->
+            <header class="sticky top-0 z-20 glass px-4 sm:px-8 py-4 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <!-- ปุ่มเปิด Sidebar บนมือถือ -->
+                    <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                    </button>
+                    <div>
+                        <h2 id="pageTitle" class="text-xl sm:text-2xl font-bold tracking-tight">งานทั้งหมด</h2>
+                        <p id="pageSubtitle" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">รวบรวมโปรเจกต์ ลิงก์ และไฟล์งานสำคัญไว้ในที่เดียว</p>
+                    </div>
+                </div>
+
+                <!-- ปุ่มสลับโหมด สว่าง / มืด -->
+                <div class="flex items-center gap-2">
+                    <button onclick="toggleTheme()" id="themeToggleBtn" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-400 transition-all active:scale-95" title="สลับโหมดสว่าง / มืด">
+                        <!-- ไอคอนจะอัปเดตผ่าน JS -->
+                        <svg id="sunIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                        <svg id="moonIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- เนื้อหาหลัก -->
+            <div class="p-4 sm:p-8 max-w-7xl w-full mx-auto space-y-6">
+
+                <!-- 0. ส่วนหัวแสดงชื่อเจ้าของผลงาน (Hero Header) -->
+                <section class="glass rounded-3xl px-6 py-8 sm:py-10 text-center relative overflow-hidden">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200/70 dark:border-indigo-500/30 text-indigo-600 dark:text-indigo-300 text-xs font-medium mb-3">
+                        <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+                        <span>ศูนย์รวมลิงก์ผลงาน</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight bg-gradient-to-r from-slate-900 via-indigo-800 to-slate-900 dark:from-white dark:via-indigo-200 dark:to-white bg-clip-text text-transparent pb-1">
+                        นายกัณตพัฒน์ กระปุกทอง
+                    </h1>
+                    <p class="text-sm sm:text-base text-slate-500 dark:text-slate-400 mt-2 max-w-xl mx-auto">
+                        เลือกรายการงานด้านล่างเพื่อเข้าสู่โฟลเดอร์หรือลิงก์ผลงานที่ต้องการ
+                    </p>
+                </section>
+
+                <!-- 1. การ์ดสรุปภาพรวม (Dashboard Stats) -->
+                <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- งานทั้งหมด -->
+                    <div onclick="filterByStat('all')" class="glass-card rounded-2xl p-4 sm:p-5 cursor-pointer flex items-center justify-between group">
+                        <div>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">งานทั้งหมด</p>
+                            <h3 id="stat-total" class="text-2xl sm:text-3xl font-bold mt-1">0</h3>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-100 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                        </div>
+                    </div>
+
+                    <!-- เสร็จแล้ว -->
+                    <div onclick="filterByStat('completed')" class="glass-card rounded-2xl p-4 sm:p-5 cursor-pointer flex items-center justify-between group">
+                        <div>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">เสร็จแล้ว</p>
+                            <h3 id="stat-completed" class="text-2xl sm:text-3xl font-bold mt-1 text-emerald-600 dark:text-emerald-400">0</h3>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                    </div>
+
+                    <!-- กำลังทำ -->
+                    <div onclick="filterByStat('in-progress')" class="glass-card rounded-2xl p-4 sm:p-5 cursor-pointer flex items-center justify-between group">
+                        <div>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">กำลังทำ</p>
+                            <h3 id="stat-in-progress" class="text-2xl sm:text-3xl font-bold mt-1 text-amber-600 dark:text-amber-400">0</h3>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                    </div>
+
+                    <!-- ร่าง -->
+                    <div onclick="filterByStat('draft')" class="glass-card rounded-2xl p-4 sm:p-5 cursor-pointer flex items-center justify-between group">
+                        <div>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">ร่าง / ไอเดีย</p>
+                            <h3 id="stat-draft" class="text-2xl sm:text-3xl font-bold mt-1 text-slate-600 dark:text-slate-300">0</h3>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-slate-200/80 dark:bg-slate-700/50 text-slate-600 dark:text-slate-300 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. แถบเครื่องมือ (Toolbar) -->
+                <section class="glass rounded-2xl p-3 sm:p-4 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+                    <!-- ช่องค้นหา -->
+                    <div class="relative flex-1">
+                        <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        <input type="text" id="searchInput" oninput="handleFilterChange()" placeholder="ค้นหาชื่องาน, คำอธิบาย, หรือแท็ก..." class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm transition-all">
+                    </div>
+
+                    <!-- ตัวกรองและการเรียงลำดับ -->
+                    <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+                        <!-- กรองสถานะ -->
+                        <select id="statusFilter" onchange="handleFilterChange()" class="flex-1 sm:flex-none px-3 py-2.5 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="all">ทุกสถานะ</option>
+                            <option value="completed">เสร็จแล้ว</option>
+                            <option value="in-progress">กำลังทำ</option>
+                            <option value="draft">ร่าง</option>
+                        </select>
+
+                        <!-- เรียงลำดับ -->
+                        <select id="sortSelect" onchange="handleFilterChange()" class="flex-1 sm:flex-none px-3 py-2.5 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="newest">ใหม่สุดก่อน</option>
+                            <option value="oldest">เก่าสุดก่อน</option>
+                            <option value="az">ชื่อ A - Z</option>
+                        </select>
+
+                        <!-- สลับมุมมอง Grid / List -->
+                        <div class="flex items-center p-1 rounded-xl bg-slate-200/70 dark:bg-slate-800">
+                            <button onclick="setViewMode('grid')" id="btnViewGrid" class="p-2 rounded-lg transition-all" title="มุมมองการ์ด">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                            </button>
+                            <button onclick="setViewMode('list')" id="btnViewList" class="p-2 rounded-lg transition-all" title="มุมมองรายการ">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. พื้นที่แสดงรายการงาน -->
+                <section id="worksContainer">
+                    <!-- Render ด้วย JS -->
+                </section>
+
+                <!-- Empty State กรณีไม่พบงาน -->
+                <section id="emptyState" class="hidden glass rounded-3xl p-12 text-center">
+                    <div class="w-20 h-20 mx-auto mb-4 rounded-2xl bg-indigo-100 dark:bg-indigo-900/40 text-indigo-500 flex items-center justify-center">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-bold mb-1">ไม่พบรายการงานที่ต้องการ</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">ลองเปลี่ยนคำค้นหา ตัวกรอง หรือกดเพิ่มงานใหม่ได้เลย</p>
+                    <button onclick="openWorkModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                        เพิ่มงานใหม่
+                    </button>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ==================== MODAL: เพิ่ม / แก้ไขงาน ==================== -->
+    <div id="workModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm overflow-y-auto">
+        <div class="glass-card bg-white dark:bg-slate-900 rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden my-auto border border-slate-200 dark:border-slate-700">
+            <!-- Header -->
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <h3 id="workModalTitle" class="text-lg font-bold">เพิ่มงานใหม่</h3>
+                <button onclick="closeWorkModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Form -->
+            <form id="workForm" onsubmit="handleWorkSubmit(event)" class="p-6 space-y-4 max-h-[78vh] overflow-y-auto">
+                <input type="hidden" id="workId">
+
+                <!-- ชื่องาน -->
+                <div>
+                    <label class="block text-sm font-medium mb-1.5">ชื่องาน / โปรเจกต์ <span class="text-rose-500">*</span></label>
+                    <input type="text" id="workTitle" required placeholder="เช่น เว็บไซต์พอร์ตโฟลิโอส่วนตัว" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
+                </div>
+
+                <!-- พาธไฟล์หรือ URL -->
+                <div>
+                    <label class="block text-sm font-medium mb-1.5">พาธไฟล์ในเครื่อง หรือ ลิงก์ URL <span class="text-rose-500">*</span></label>
+                    <input type="text" id="workUrl" required placeholder="เช่น ./work1/index.html หรือ https://example.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm font-mono">
+                    <p class="text-xs text-slate-400 mt-1">เคล็ดลับ: หากเปิดด้วย Live Server สามารถใส่เป็นพาธโฟลเดอร์ เช่น <code class="text-indigo-500">./folder/index.html</code> ได้เลย</p>
+                </div>
+
+                <!-- หมวดหมู่ และ สถานะ -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-1.5">หมวดหมู่</label>
+                        <select id="workCategory" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
+                            <!-- Populate ด้วย JS -->
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1.5">สถานะ</label>
+                        <select id="workStatus" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
+                            <option value="in-progress">กำลังทำ</option>
+                            <option value="completed">เสร็จแล้ว</option>
+                            <option value="draft">ร่าง</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- คำอธิบายสั้นๆ -->
+                <div>
+                    <label class="block text-sm font-medium mb-1.5">คำอธิบายสั้นๆ</label>
+                    <textarea id="workDesc" rows="2" placeholder="รายละเอียดเกี่ยวกับงานนี้..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm resize-none"></textarea>
+                </div>
+
+                <!-- แท็ก -->
+                <div>
+                    <label class="block text-sm font-medium mb-1.5">แท็ก (คั่นด้วยเครื่องหมายลูกน้ำ ,)</label>
+                    <input type="text" id="workTags" placeholder="เช่น HTML, CSS, JavaScript, งานส่งอาจารย์" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
+                </div>
+
+                <!-- รูปปก (URL หรือ อัปโหลดไฟล์) -->
+                <div>
+                    <label class="block text-sm font-medium mb-1.5">รูปปก (ไม่บังคับ - หากไม่ใส่ระบบจะสร้างพื้นหลังไล่สีให้)</label>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="text" id="workCoverUrl" placeholder="วางลิงก์รูปภาพ URL หรืออัปโหลดไฟล์ด้านขวา..." oninput="updateCoverPreview(this.value)" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
+                        <label class="cursor-pointer px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-sm font-medium flex items-center justify-center gap-2 transition-colors shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            อัปโหลดรูป
+                            <input type="file" id="workCoverFile" accept="image/*" class="hidden" onchange="handleCoverUpload(event)">
+                        </label>
+                    </div>
+                    <!-- ตัวอย่างรูปปก -->
+                    <div id="coverPreviewBox" class="hidden mt-3 relative rounded-xl overflow-hidden h-32 border border-slate-200 dark:border-slate-700">
+                        <img id="coverPreviewImg" src="" alt="Preview" class="w-full h-full object-cover">
+                        <button type="button" onclick="clearCoverImage()" class="absolute top-2 right-2 p-1.5 rounded-lg bg-slate-900/70 text-white hover:bg-rose-600 transition-colors" title="ลบรูปปก">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ปุ่มบันทึก -->
+                <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-3">
+                    <button type="button" onclick="closeWorkModal()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-sm font-medium transition-colors">ยกเลิก</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-sm font-medium shadow-lg shadow-indigo-500/25 transition-all active:scale-95">บันทึกข้อมูล</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: ดูตัวอย่าง (Quick Preview) ==================== -->
+    <div id="previewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-5xl h-[88vh] flex flex-col shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-700">
+            <!-- Header -->
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <h3 id="previewTitle" class="text-lg font-bold truncate">ชื่องาน</h3>
+                        <span id="previewStatusBadge" class="text-xs px-2.5 py-0.5 rounded-full font-medium shrink-0"></span>
+                    </div>
+                    <p id="previewUrlText" class="text-xs text-slate-500 dark:text-slate-400 font-mono truncate mt-0.5"></p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <a id="previewOpenLink" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-medium flex items-center gap-1.5 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        เปิดในแท็บใหม่
+                    </a>
+                    <button onclick="closePreviewModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- รายละเอียด + แท็ก -->
+            <div class="px-6 py-3 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <p id="previewDesc" class="text-slate-600 dark:text-slate-300 max-w-2xl"></p>
+                <div class="flex items-center gap-3">
+                    <div id="previewTags" class="flex flex-wrap gap-1.5"></div>
+                    <span id="previewDate" class="text-slate-400 shrink-0"></span>
+                </div>
+            </div>
+
+            <!-- พื้นที่ Iframe -->
+            <div class="flex-1 relative bg-slate-100 dark:bg-slate-950">
+                <iframe id="previewIframe" src="about:blank" class="w-full h-full border-0 bg-white"></iframe>
+                <!-- แถบแจ้งเตือนกรณีเว็บภายนอกบล็อก iframe -->
+                <div class="absolute bottom-3 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-slate-900/80 text-white text-xs backdrop-blur-md flex items-center gap-2 shadow-lg max-w-[90%]">
+                    <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <span class="truncate">หากหน้าเว็บภายนอกไม่แสดงผล (เนื่องจากนโยบายความปลอดภัยของเว็บนั้น) ให้กดปุ่ม "เปิดในแท็บใหม่" ด้านบน</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: ยืนยันการลบ ==================== -->
+    <div id="deleteModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-sm p-6 text-center shadow-2xl border border-slate-200 dark:border-slate-700">
+            <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-rose-100 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+            </div>
+            <h3 class="text-lg font-bold mb-1">ยืนยันการลบงาน?</h3>
+            <p id="deleteModalDesc" class="text-sm text-slate-500 dark:text-slate-400 mb-6">คุณต้องการลบงานนี้ใช่หรือไม่? การกระทำนี้ไม่สามารถย้อนกลับได้</p>
+            <div class="flex items-center justify-center gap-3">
+                <button onclick="closeDeleteModal()" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-sm font-medium transition-colors">ยกเลิก</button>
+                <button onclick="confirmDeleteWork()" class="flex-1 py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-medium shadow-lg shadow-rose-500/25 transition-colors">ลบข้อมูล</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST CONTAINER ==================== -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // ==========================================
+        // 1. ค่าคงที่และข้อมูลตั้งต้น (Constants)
+        // ==========================================
+        const STORAGE_KEY = 'my_work_hub_data_v1';
+        const THEME_KEY = 'my_work_hub_theme_v1';
+
+        const CATEGORIES = [
+            {
+                id: 'web',
+                name: 'เว็บไซต์ / HTML',
+                gradient: 'from-indigo-500 to-blue-600',
+                icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>`
+            },
+            {
+                id: 'code',
+                name: 'โปรแกรม / โค้ด',
+                gradient: 'from-violet-500 to-purple-600',
+                icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>`
+            },
+            {
+                id: 'doc',
+                name: 'เอกสาร / ไฟล์',
+                gradient: 'from-emerald-500 to-teal-600',
+                icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>`
+            },
+            {
+                id: 'design',
+                name: 'ดีไซน์ / สื่อ',
+                gradient: 'from-pink-500 to-rose-600',
+                icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>`
+            },
+            {
+                id: 'link',
+                name: 'ลิงก์ภายนอก',
+                gradient: 'from-sky-500 to-cyan-600',
+                icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>`
+            },
+            {
+                id: 'other',
+                name: 'อื่นๆ',
+                gradient: 'from-amber-500 to-orange-600',
+                icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path></svg>`
+            }
+        ];
+
+        const STATUS_MAP = {
+            'completed': { label: 'เสร็จแล้ว', classes: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300' },
+            'in-progress': { label: 'กำลังทำ', classes: 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300' },
+            'draft': { label: 'ร่าง', classes: 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300' }
+        };
+
+        // ข้อมูลตัวอย่างเมื่อเปิดใช้งานครั้งแรก
+        const SAMPLE_WORKS = [
+            {
+                id: 'sample-1',
+                title: 'เว็บไซต์พอร์ตโฟลิโอส่วนตัว',
+                description: 'หน้าเว็บแนะนำตัว ประวัติการศึกษา และผลงานที่ผ่านมา ออกแบบด้วย HTML5 และ Tailwind CSS รองรับมือถือ',
+                url: './portfolio/index.html',
+                category: 'web',
+                status: 'completed',
+                tags: ['HTML', 'CSS', 'Responsive', 'Portfolio'],
+                cover: '',
+                pinned: true,
+                createdAt: Date.now() - 86400000 * 5,
+                updatedAt: Date.now() - 86400000 * 1
+            },
+            {
+                id: 'sample-2',
+                title: 'ระบบร้านค้าออนไลน์ (Mini Shop)',
+                description: 'โปรเจกต์จำลองระบบตะกร้าสินค้า คำนวณราคารวม และระบบกรองสินค้าด้วย JavaScript ล้วน',
+                url: './shop-app/index.html',
+                category: 'code',
+                status: 'in-progress',
+                tags: ['JavaScript', 'E-Commerce', 'LocalStorage'],
+                cover: '',
+                pinned: true,
+                createdAt: Date.now() - 86400000 * 3,
+                updatedAt: Date.now() - 3600000 * 4
+            },
+            {
+                id: 'sample-3',
+                title: 'MDN Web Docs (คู่มืออ้างอิง)',
+                description: 'แหล่งรวบรวมเอกสารและคู่มือการเขียนเว็บ HTML, CSS, JavaScript สำหรับใช้อ้างอิงระหว่างทำงาน',
+                url: 'https://developer.mozilla.org',
+                category: 'link',
+                status: 'completed',
+                tags: ['Reference', 'Docs', 'Web Dev'],
+                cover: '',
+                pinned: false,
+                createdAt: Date.now() - 86400000 * 7,
+                updatedAt: Date.now() - 86400000 * 7
+            },
+            {
+                id: 'sample-4',
+                title: 'เอกสารรายงานสรุปโปรเจกต์จบ',
+                description: 'ไฟล์เอกสารรายงานโครงสร้างระบบ แผนผังฐานข้อมูล และคู่มือการใช้งานสำหรับส่งอาจารย์',
+                url: './docs/project-report.pdf',
+                category: 'doc',
+                status: 'draft',
+                tags: ['PDF', 'Report', 'งานส่งอาจารย์'],
+                cover: '',
+                pinned: false,
+                createdAt: Date.now() - 86400000 * 2,
+                updatedAt: Date.now() - 86400000 * 2
+            },
+            {
+                id: 'sample-5',
+                title: 'ชุดไอคอนและภาพประกอบ UI',
+                description: 'รวมไฟล์ดีไซน์แบนเนอร์ โลโก้ และองค์ประกอบกราฟิกสำหรับตกแต่งหน้าเว็บไซต์',
+                url: './assets/design-kit/index.html',
+                category: 'design',
+                status: 'in-progress',
+                tags: ['UI/UX', 'SVG', 'Design'],
+                cover: '',
+                pinned: false,
+                createdAt: Date.now() - 86400000 * 1,
+                updatedAt: Date.now() - 3600000 * 12
+            }
+        ];
+
+        // ==========================================
+        // 2. State ของแอปพลิเคชัน
+        // ==========================================
+        let works = [];
+        let state = {
+            search: '',
+            category: 'all', // 'all' หรือ category.id
+            onlyPinned: false,
+            status: 'all',
+            sort: 'newest',
+            view: 'grid' // 'grid' หรือ 'list'
+        };
+        let deleteTargetId = null;
+
+        // ==========================================
+        // 3. การเริ่มต้นระบบ (Initialization)
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            loadWorks();
+            populateCategorySelect();
+            updateViewButtons();
+            renderAll();
+        });
+
+        function loadWorks() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    works = JSON.parse(raw);
+                } else {
+                    works = [...SAMPLE_WORKS];
+                    saveWorks();
+                }
+            } catch (e) {
+                console.error('Error loading works:', e);
+                works = [...SAMPLE_WORKS];
+            }
+        }
+
+        function saveWorks() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(works));
+            } catch (e) {
+                showToast('พื้นที่จัดเก็บเต็ม! ลองลดขนาดรูปปกหรือลบงานเก่าออก', 'error');
+            }
+        }
+
+        // ==========================================
+        // 4. ระบบธีม (Light / Dark Mode)
+        // ==========================================
+        function initTheme() {
+            const savedTheme = localStorage.getItem(THEME_KEY);
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const isDark = savedTheme ? savedTheme === 'dark' : prefersDark;
+            applyTheme(isDark);
+        }
+
+        function toggleTheme() {
+            const isCurrentlyDark = document.documentElement.classList.contains('dark');
+            applyTheme(!isCurrentlyDark);
+            localStorage.setItem(THEME_KEY, !isCurrentlyDark ? 'dark' : 'light');
+        }
+
+        function applyTheme(isDark) {
+            const html = document.documentElement;
+            const sunIcon = document.getElementById('sunIcon');
+            const moonIcon = document.getElementById('moonIcon');
+            if (isDark) {
+                html.classList.add('dark');
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            } else {
+                html.classList.remove('dark');
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            }
+        }
+
+        function toggleMobileSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('sidebarBackdrop');
+            const isClosed = sidebar.classList.contains('-translate-x-full');
+            if (isClosed) {
+                sidebar.classList.remove('-translate-x-full');
+                backdrop.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                backdrop.classList.add('hidden');
+            }
+        }
+
+        // ==========================================
+        // 5. การแสดงผล (Render Functions)
+        // ==========================================
+        function renderAll() {
+            renderSidebar();
+            renderStats();
+            renderWorks();
+        }
+
+        function populateCategorySelect() {
+            const select = document.getElementById('workCategory');
+            select.innerHTML = CATEGORIES.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+        }
+
+        function renderSidebar() {
+            // อัปเดตตัวเลขเมนูหลัก
+            document.getElementById('count-all').textContent = works.length;
+            document.getElementById('count-pinned').textContent = works.filter(w => w.pinned).length;
+
+            // ไฮไลต์ปุ่มเมนูหลัก
+            const activeClass = 'bg-indigo-600 text-white shadow-md shadow-indigo-500/25';
+            const inactiveClass = 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800/80';
+
+            const navAll = document.getElementById('nav-all');
+            const navPinned = document.getElementById('nav-pinned');
+
+            navAll.className = `sidebar-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${(!state.onlyPinned && state.category === 'all') ? activeClass : inactiveClass}`;
+            navPinned.className = `sidebar-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${state.onlyPinned ? activeClass : inactiveClass}`;
+
+            // Render หมวดหมู่
+            const catNav = document.getElementById('categoryNav');
+            catNav.innerHTML = CATEGORIES.map(cat => {
+                const count = works.filter(w => w.category === cat.id).length;
+                const isActive = !state.onlyPinned && state.category === cat.id;
+                return `
+                    <button onclick="setCategoryFilter('${cat.id}')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${isActive ? activeClass : inactiveClass}">
+                        <span class="flex items-center gap-3 truncate">
+                            <span class="${isActive ? 'text-white' : 'text-slate-400'}">${cat.icon}</span>
+                            <span class="truncate">${cat.name}</span>
+                        </span>
+                        <span class="text-xs px-2 py-0.5 rounded-full font-semibold ${isActive ? 'bg-white/20 text-white' : 'bg-slate-200/80 dark:bg-slate-800'}">${count}</span>
+                    </button>
+                `;
+            }).join('');
+
+            // อัปเดตหัวข้อหน้า
+            const titleEl = document.getElementById('pageTitle');
+            if (state.onlyPinned) {
+                titleEl.textContent = 'งานที่ปักหมุดไว้';
+            } else if (state.category !== 'all') {
+                const cat = CATEGORIES.find(c => c.id === state.category);
+                titleEl.textContent = cat ? cat.name : 'งานทั้งหมด';
+            } else {
+                titleEl.textContent = 'งานทั้งหมด';
+            }
+        }
+
+        function renderStats() {
+            document.getElementById('stat-total').textContent = works.length;
+            document.getElementById('stat-completed').textContent = works.filter(w => w.status === 'completed').length;
+            document.getElementById('stat-in-progress').textContent = works.filter(w => w.status === 'in-progress').length;
+            document.getElementById('stat-draft').textContent = works.filter(w => w.status === 'draft').length;
+        }
+
+        function getFilteredWorks() {
+            const q = state.search.trim().toLowerCase();
+            return works
+                .filter(w => {
+                    if (state.onlyPinned && !w.pinned) return false;
+                    if (!state.onlyPinned && state.category !== 'all' && w.category !== state.category) return false;
+                    if (state.status !== 'all' && w.status !== state.status) return false;
+                    if (q) {
+                        const matchTitle = w.title.toLowerCase().includes(q);
+                        const matchDesc = (w.description || '').toLowerCase().includes(q);
+                        const matchUrl = (w.url || '').toLowerCase().includes(q);
+                        const matchTags = (w.tags || []).some(t => t.toLowerCase().includes(q));
+                        if (!matchTitle && !matchDesc && !matchUrl && !matchTags) return false;
+                    }
+                    return true;
+                })
+                .sort((a, b) => {
+                    // ปักหมุดอยู่บนสุดเสมอ
+                    if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+                    // เรียงตามที่เลือก
+                    if (state.sort === 'newest') return (b.updatedAt || b.createdAt) - (a.updatedAt || a.createdAt);
+                    if (state.sort === 'oldest') return (a.createdAt || 0) - (b.createdAt || 0);
+                    if (state.sort === 'az') return a.title.localeCompare(b.title, 'th');
+                    return 0;
+                });
+        }
+
+        function renderWorks() {
+            const container = document.getElementById('worksContainer');
+            const emptyState = document.getElementById('emptyState');
+            const filtered = getFilteredWorks();
+
+            if (filtered.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            if (state.view === 'grid') {
+                container.className = 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5';
+                container.innerHTML = filtered.map(work => createGridCard(work)).join('');
+            } else {
+                container.className = 'flex flex-col gap-3';
+                container.innerHTML = filtered.map(work => createListItem(work)).join('');
+            }
+        }
+
+        function createGridCard(work) {
+            const cat = CATEGORIES.find(c => c.id === work.category) || CATEGORIES[5];
+            const status = STATUS_MAP[work.status] || STATUS_MAP['draft'];
+            const tagsHtml = (work.tags || []).slice(0, 4).map(tag =>
+                `<span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">#${escapeHtml(tag)}</span>`
+            ).join('');
+
+            const coverHtml = work.cover
+                ? `<img src="${escapeHtml(work.cover)}" alt="${escapeHtml(work.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'">`
+                : `<div class="w-full h-full bg-gradient-to-br ${cat.gradient} flex items-center justify-center text-white/90">
+                        <div class="transform scale-150 opacity-80 group-hover:scale-[1.7] transition-transform duration-500">${cat.icon}</div>
+                   </div>`;
+
+            return `
+                <article class="glass-card rounded-2xl overflow-hidden flex flex-col group">
+                    <!-- ส่วนรูปปก -->
+                    <div class="relative h-36 overflow-hidden bg-slate-200 dark:bg-slate-800">
+                        ${coverHtml}
+                        <!-- ป้ายสถานะ -->
+                        <span class="absolute top-3 left-3 text-xs px-2.5 py-1 rounded-full font-medium shadow-sm backdrop-blur-md ${status.classes}">
+                            ${status.label}
+                        </span>
+                        <!-- ปุ่มปักหมุด -->
+                        <button onclick="togglePin('${work.id}')" class="absolute top-3 right-3 p-2 rounded-xl backdrop-blur-md transition-all ${work.pinned ? 'bg-amber-400 text-slate-900 shadow-md' : 'bg-slate-900/40 text-white hover:bg-slate-900/70'}" title="${work.pinned ? 'เลิกปักหมุด' : 'ปักหมุด'}">
+                            <svg class="w-4 h-4" fill="${work.pinned ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path></svg>
+                        </button>
+                    </div>
+
+                    <!-- เนื้อหาการ์ด -->
+                    <div class="p-5 flex-1 flex flex-col">
+                        <div class="flex items-center gap-1.5 text-xs text-indigo-600 dark:text-indigo-400 font-medium mb-1">
+                            <span>${cat.name}</span>
+                        </div>
+                        <h3 class="font-bold text-base leading-snug mb-1.5 line-clamp-1" title="${escapeHtml(work.title)}">${escapeHtml(work.title)}</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mb-3 flex-1">${escapeHtml(work.description || 'ไม่มีคำอธิบาย')}</p>
+
+                        <!-- พาธ/ลิงก์ -->
+                        <div class="flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg bg-slate-100/80 dark:bg-slate-800/80 mb-3">
+                            <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate">${escapeHtml(work.url)}</span>
+                            <button onclick="copyText('${escapeJs(work.url)}')" class="text-slate-400 hover:text-indigo-500 shrink-0 transition-colors" title="คัดลอกพาธ/ลิงก์">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                            </button>
+                        </div>
+
+                        <!-- แท็ก -->
+                        ${tagsHtml ? `<div class="flex flex-wrap gap-1.5 mb-4">${tagsHtml}</div>` : ''}
+
+                        <!-- ปุ่มจัดการด้านล่าง -->
+                        <div class="pt-3 border-t border-slate-200/70 dark:border-slate-700/60 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5">
+                                <a href="${escapeHtml(work.url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium inline-flex items-center gap-1 transition-colors">
+                                    เปิดงาน
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                </a>
+                                <button onclick="openPreviewModal('${work.id}')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-medium transition-colors" title="ดูตัวอย่าง">
+                                    ดูตัวอย่าง
+                                </button>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <button onclick="openWorkModal('${work.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="แก้ไข">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                                </button>
+                                <button onclick="openDeleteModal('${work.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-colors" title="ลบ">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        function createListItem(work) {
+            const cat = CATEGORIES.find(c => c.id === work.category) || CATEGORIES[5];
+            const status = STATUS_MAP[work.status] || STATUS_MAP['draft'];
+
+            const thumbHtml = work.cover
+                ? `<img src="${escapeHtml(work.cover)}" class="w-12 h-12 rounded-xl object-cover shrink-0">`
+                : `<div class="w-12 h-12 rounded-xl bg-gradient-to-br ${cat.gradient} flex items-center justify-center text-white shrink-0">${cat.icon}</div>`;
+
+            return `
+                <article class="glass-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-4 min-w-0">
+                        ${thumbHtml}
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="font-bold text-sm sm:text-base truncate">${escapeHtml(work.title)}</h3>
+                                <span class="text-[11px] px-2 py-0.5 rounded-full font-medium ${status.classes}">${status.label}</span>
+                                ${work.pinned ? '<span class="text-amber-500 text-xs" title="ปักหมุดไว้">★</span>' : ''}
+                            </div>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">${escapeHtml(work.description || work.url)}</p>
+                            <div class="flex items-center gap-2 mt-1 text-[11px] text-slate-400 font-mono">
+                                <span class="truncate max-w-xs">${escapeHtml(work.url)}</span>
+                                <button onclick="copyText('${escapeJs(work.url)}')" class="hover:text-indigo-500" title="คัดลอก">คัดลอก</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 shrink-0 justify-end">
+                        <button onclick="togglePin('${work.id}')" class="p-2 rounded-xl ${work.pinned ? 'text-amber-500 bg-amber-50 dark:bg-amber-500/10' : 'text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'}" title="ปักหมุด">
+                            <svg class="w-4 h-4" fill="${work.pinned ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path></svg>
+                        </button>
+                        <button onclick="openPreviewModal('${work.id}')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-medium">ดูตัวอย่าง</button>
+                        <a href="${escapeHtml(work.url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium">เปิดงาน</a>
+                        <button onclick="openWorkModal('${work.id}')" class="p-2 rounded-xl text-slate-400 hover:text-indigo-500 hover:bg-slate-100 dark:hover:bg-slate-800" title="แก้ไข">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                        </button>
+                        <button onclick="openDeleteModal('${work.id}')" class="p-2 rounded-xl text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10" title="ลบ">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                        </button>
+                    </div>
+                </article>
+            `;
+        }
+
+        // ==========================================
+        // 6. การกรองและการสลับมุมมอง (Filters & View)
+        // ==========================================
+        function setQuickFilter(type) {
+            if (type === 'all') {
+                state.onlyPinned = false;
+                state.category = 'all';
+            } else if (type === 'pinned') {
+                state.onlyPinned = true;
+            }
+            if (window.innerWidth < 1024) toggleMobileSidebar();
+            renderAll();
+        }
+
+        function setCategoryFilter(catId) {
+            state.onlyPinned = false;
+            state.category = catId;
+            if (window.innerWidth < 1024) toggleMobileSidebar();
+            renderAll();
+        }
+
+        function filterByStat(status) {
+            state.status = status;
+            document.getElementById('statusFilter').value = status;
+            renderWorks();
+        }
+
+        function handleFilterChange() {
+            state.search = document.getElementById('searchInput').value;
+            state.status = document.getElementById('statusFilter').value;
+            state.sort = document.getElementById('sortSelect').value;
+            renderWorks();
+        }
+
+        function setViewMode(mode) {
+            state.view = mode;
+            updateViewButtons();
+            renderWorks();
+        }
+
+        function updateViewButtons() {
+            const btnGrid = document.getElementById('btnViewGrid');
+            const btnList = document.getElementById('btnViewList');
+            const active = 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-white shadow-sm';
+            const inactive = 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white';
+
+            btnGrid.className = `p-2 rounded-lg transition-all ${state.view === 'grid' ? active : inactive}`;
+            btnList.className = `p-2 rounded-lg transition-all ${state.view === 'list' ? active : inactive}`;
+        }
+
+        // ==========================================
+        // 7. CRUD: เพิ่ม / แก้ไข / ลบ / ปักหมุด
+        // ==========================================
+        function openWorkModal(id = null) {
+            const modal = document.getElementById('workModal');
+            const titleEl = document.getElementById('workModalTitle');
+            document.getElementById('workForm').reset();
+            clearCoverImage();
+
+            if (id) {
+                const work = works.find(w => w.id === id);
+                if (!work) return;
+                titleEl.textContent = 'แก้ไขข้อมูลงาน';
+                document.getElementById('workId').value = work.id;
+                document.getElementById('workTitle').value = work.title;
+                document.getElementById('workUrl').value = work.url;
+                document.getElementById('workCategory').value = work.category;
+                document.getElementById('workStatus').value = work.status;
+                document.getElementById('workDesc').value = work.description || '';
+                document.getElementById('workTags').value = (work.tags || []).join(', ');
+                document.getElementById('workCoverUrl').value = work.cover || '';
+                if (work.cover) updateCoverPreview(work.cover);
+            } else {
+                titleEl.textContent = 'เพิ่มงานใหม่';
+                document.getElementById('workId').value = '';
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeWorkModal() {
+            const modal = document.getElementById('workModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleWorkSubmit(e) {
+            e.preventDefault();
+            const id = document.getElementById('workId').value;
+            const title = document.getElementById('workTitle').value.trim();
+            const url = document.getElementById('workUrl').value.trim();
+            const category = document.getElementById('workCategory').value;
+            const status = document.getElementById('workStatus').value;
+            const description = document.getElementById('workDesc').value.trim();
+            const tagsRaw = document.getElementById('workTags').value;
+            const tags = tagsRaw.split(',').map(t => t.trim()).filter(Boolean);
+            const cover = document.getElementById('workCoverUrl').value.trim();
+
+            if (id) {
+                const idx = works.findIndex(w => w.id === id);
+                if (idx !== -1) {
+                    works[idx] = {
+                        ...works[idx],
+                        title, url, category, status, description, tags, cover,
+                        updatedAt: Date.now()
+                    };
+                    showToast('อัปเดตข้อมูลงานเรียบร้อยแล้ว', 'success');
+                }
+            } else {
+                const newWork = {
+                    id: 'work-' + Date.now(),
+                    title, url, category, status, description, tags, cover,
+                    pinned: false,
+                    createdAt: Date.now(),
+                    updatedAt: Date.now()
+                };
+                works.unshift(newWork);
+                showToast('เพิ่มงานใหม่เรียบร้อยแล้ว', 'success');
+            }
+
+            saveWorks();
+            renderAll();
+            closeWorkModal();
+        }
+
+        // ย่อขนาดรูปที่อัปโหลดเพื่อประหยัดพื้นที่ localStorage
+        function handleCoverUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const MAX_WIDTH = 640;
+                    const scale = Math.min(1, MAX_WIDTH / img.width);
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+
+                    document.getElementById('workCoverUrl').value = dataUrl;
+                    updateCoverPreview(dataUrl);
+                    showToast('อัปโหลดและย่อขนาดรูปปกแล้ว', 'info');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        function updateCoverPreview(src) {
+            const box = document.getElementById('coverPreviewBox');
+            const img = document.getElementById('coverPreviewImg');
+            if (src && src.trim()) {
+                img.src = src.trim();
+                box.classList.remove('hidden');
+            } else {
+                box.classList.add('hidden');
+            }
+        }
+
+        function clearCoverImage() {
+            document.getElementById('workCoverUrl').value = '';
+            document.getElementById('coverPreviewBox').classList.add('hidden');
+        }
+
+        function togglePin(id) {
+            const work = works.find(w => w.id === id);
+            if (!work) return;
+            work.pinned = !work.pinned;
+            saveWorks();
+            renderAll();
+            showToast(work.pinned ? 'ปักหมุดงานไว้ด้านบนแล้ว' : 'ยกเลิกการปักหมุดแล้ว', 'info');
+        }
+
+        function openDeleteModal(id) {
+            const work = works.find(w => w.id === id);
+            if (!work) return;
+            deleteTargetId = id;
+            document.getElementById('deleteModalDesc').textContent = `คุณต้องการลบงาน "${work.title}" ใช่หรือไม่? การกระทำนี้ไม่สามารถย้อนกลับได้`;
+            const modal = document.getElementById('deleteModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDeleteModal() {
+            deleteTargetId = null;
+            const modal = document.getElementById('deleteModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmDeleteWork() {
+            if (!deleteTargetId) return;
+            works = works.filter(w => w.id !== deleteTargetId);
+            saveWorks();
+            renderAll();
+            closeDeleteModal();
+            showToast('ลบงานเรียบร้อยแล้ว', 'success');
+        }
+
+        // ==========================================
+        // 8. Quick Preview Modal
+        // ==========================================
+        function openPreviewModal(id) {
+            const work = works.find(w => w.id === id);
+            if (!work) return;
+
+            const status = STATUS_MAP[work.status] || STATUS_MAP['draft'];
+            document.getElementById('previewTitle').textContent = work.title;
+            document.getElementById('previewUrlText').textContent = work.url;
+            document.getElementById('previewDesc').textContent = work.description || 'ไม่มีคำอธิบายเพิ่มเติม';
+            document.getElementById('previewOpenLink').href = work.url;
+
+            const badge = document.getElementById('previewStatusBadge');
+            badge.textContent = status.label;
+            badge.className = `text-xs px-2.5 py-0.5 rounded-full font-medium shrink-0 ${status.classes}`;
+
+            const tagsEl = document.getElementById('previewTags');
+            tagsEl.innerHTML = (work.tags || []).map(t =>
+                `<span class="px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-200">#${escapeHtml(t)}</span>`
+            ).join('');
+
+            const dateStr = new Date(work.updatedAt || work.createdAt).toLocaleDateString('th-TH', {
+                year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+            });
+            document.getElementById('previewDate').textContent = `อัปเดต: ${dateStr}`;
+
+            document.getElementById('previewIframe').src = work.url;
+
+            const modal = document.getElementById('previewModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePreviewModal() {
+            const modal = document.getElementById('previewModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.getElementById('previewIframe').src = 'about:blank';
+        }
+
+        // ==========================================
+        // 9. Export / Import JSON
+        // ==========================================
+        function exportData() {
+            const dataStr = JSON.stringify(works, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const date = new Date().toISOString().slice(0, 10);
+            a.href = url;
+            a.download = `my-work-hub-backup-${date}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('ดาวน์โหลดไฟล์สำรองข้อมูลเรียบร้อยแล้ว', 'success');
+        }
+
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (!Array.isArray(imported)) throw new Error('Invalid format');
+                    works = imported;
+                    saveWorks();
+                    renderAll();
+                    showToast(`นำเข้าข้อมูลสำเร็จ (${works.length} รายการ)`, 'success');
+                } catch (err) {
+                    showToast('ไฟล์ JSON ไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง', 'error');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        // ==========================================
+        // 10. ยูทิลิตี้ (Copy, Toast, Escape)
+        // ==========================================
+        function copyText(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('คัดลอกพาธ/ลิงก์ลงคลิปบอร์ดแล้ว', 'info');
+            } catch (err) {
+                showToast('ไม่สามารถคัดลอกได้', 'error');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const colors = {
+                success: 'bg-emerald-600 text-white',
+                error: 'bg-rose-600 text-white',
+                info: 'bg-slate-800 dark:bg-indigo-600 text-white'
+            };
+            const toast = document.createElement('div');
+            toast.className = `toast-enter pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.replace('toast-enter', 'toast-exit');
+                setTimeout(() => toast.remove(), 300);
+            }, 2800);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function escapeJs(str) {
+            if (!str) return '';
+            return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        }
+    </script>
+</body>
+</html>

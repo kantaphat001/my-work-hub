@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}สมัครสมาชิก | SecureAuth Guard{% endblock %}
+{% block body %}
+<div class="page-center">
+  <div class="card">
+    <div class="brand">
+      <div class="shield-badge">+</div>
+      <div>
+        <h1>สร้างบัญชีใหม่</h1>
+        <p class="subtitle">บังคับใช้รหัสผ่านแข็งแรง + เปิดใช้งาน 2FA ทันที</p>
+      </div>
+    </div>
+
+    {% if error %}
+      <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="/register" autocomplete="off">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+      <div class="form-group">
+        <label for="username">ชื่อผู้ใช้ (Username)</label>
+        <input type="text" id="username" name="username" required minlength="3" maxlength="32" placeholder="a-z, 0-9, _, ., -">
+      </div>
+
+      <div class="form-group">
+        <label for="email">อีเมล (Email)</label>
+        <input type="email" id="email" name="email" required placeholder="you@example.com">
+      </div>
+
+      <div class="form-group">
+        <label for="register-password">รหัสผ่าน (Password)</label>
+        <input type="password" id="register-password" name="password" required minlength="10" placeholder="อย่างน้อย 10 ตัวอักษร">
+        <div class="strength-bar">
+          <div id="strength-fill" class="strength-fill"></div>
+        </div>
+        <div id="strength-text" class="strength-text">ต้องยาวอย่างน้อย 10 ตัวอักษร (พิมพ์ใหญ่, พิมพ์เล็ก, ตัวเลข, อักขระพิเศษ)</div>
+      </div>
+
+      <div class="form-group">
+        <label for="confirm_password">ยืนยันรหัสผ่าน</label>
+        <input type="password" id="confirm_password" name="confirm_password" required minlength="10" placeholder="กรอกรหัสผ่านอีกครั้ง">
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full">สมัครสมาชิกและตั้งค่า 2FA</button>
+    </form>
+
+    <div class="footer-links">
+      มีบัญชีอยู่แล้ว? <a href="/login">กลับไปหน้าเข้าสู่ระบบ</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

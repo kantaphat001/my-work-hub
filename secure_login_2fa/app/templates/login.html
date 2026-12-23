@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}เข้าสู่ระบบ | SecureAuth Guard{% endblock %}
+{% block body %}
+<div class="page-center">
+  <div class="card card-sleek">
+    <div class="brand">
+      <div class="shield-badge">2FA</div>
+      <div>
+        <h1>เข้าสู่ระบบ</h1>
+        <p class="subtitle">เข้าสู่ระบบเว็บไซต์พร้อมยืนยันตัวตน 2 ชั้น</p>
+      </div>
+    </div>
+
+    {% if error %}
+      <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+    {% if info %}
+      <div class="alert alert-info">{{ info }}</div>
+    {% endif %}
+
+    <form method="post" action="/login" autocomplete="off">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+      <div class="form-group">
+        <label for="username">ชื่อผู้ใช้งาน (Username)</label>
+        <input type="text" id="username" name="username" required autocomplete="username" placeholder="กรอกชื่อผู้ใช้งาน">
+      </div>
+
+      <div class="form-group">
+        <label for="password">รหัสผ่าน (Password)</label>
+        <input type="password" id="password" name="password" required autocomplete="current-password" placeholder="กรอกรหัสผ่าน">
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full">เข้าสู่ระบบ</button>
+    </form>
+
+    <div class="demo-box">
+      <div><strong>บัญชีทดสอบ:</strong> <span class="mono">demo</span> / <span class="mono">Demo@Secure2026!</span></div>
+      <button type="button" id="fill-demo-btn" class="btn btn-secondary btn-sm">กรอกบัญชีทดสอบอัตโนมัติ</button>
+    </div>
+
+    <div class="footer-links">
+      ยังไม่มีบัญชีใช่ไหม? <a href="/register">สร้างบัญชีใหม่</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

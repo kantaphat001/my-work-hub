@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}ยืนยันการเข้าสู่ระบบบนมือถือ | SecureAuth Guard{% endblock %}
+{% block body %}
+<div class="page-center">
+  <div class="card card-sleek">
+    <div class="brand">
+      <div class="shield-badge">2FA</div>
+      <div>
+        <h1>ยืนยันบนมือถือ</h1>
+        <p class="subtitle">คำขอเข้าสู่ระบบความปลอดภัยสองชั้น</p>
+      </div>
+    </div>
+
+    {% if error %}
+      <div class="alert alert-error">{{ error }}</div>
+    {% elif success %}
+      <div class="alert alert-info">{{ success }}</div>
+      <p class="subtitle">ยืนยันบัญชี <strong>{{ username }}</strong> เรียบร้อย สามารถปิดหน้านี้บนมือถือได้ทันที</p>
+    {% elif rejected %}
+      <div class="alert alert-warn">ปฏิเสธคำขอเข้าสู่ระบบแล้ว บัญชีของคุณยังคงปลอดภัย</div>
+    {% else %}
+      <p class="subtitle">มีคำขอเข้าสู่ระบบสำหรับบัญชี: <strong>{{ username }}</strong></p>
+
+      <div class="match-box match-box-large">
+        <span>ตรวจสอบเลขบนหน้าจอคอมพิวเตอร์ให้ตรงกัน:</span>
+        <strong class="match-code mono">{{ match_code }}</strong>
+      </div>
+
+      <div class="device-info">
+        <div><strong>IP คอมพิวเตอร์:</strong> <span class="mono">{{ desktop_ip }}</span></div>
+        <div><strong>เบราว์เซอร์:</strong> <span class="mono">{{ desktop_ua }}</span></div>
+      </div>
+
+      <div class="alert alert-warn">
+        หากคุณไม่ได้ล็อกอินอยู่หน้าจอคอมพิวเตอร์ด้วยตนเอง กรุณากดปฏิเสธทันที
+      </div>
+
+      <form method="post" action="/2fa/mobile/approve" class="form-gap">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="cid" value="{{ cid }}">
+        <input type="hidden" name="t" value="{{ t }}">
+        <button type="submit" class="btn btn-primary btn-full">ยืนยันเข้าสู่ระบบ (อนุมัติ)</button>
+      </form>
+
+      <form method="post" action="/2fa/mobile/reject">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="cid" value="{{ cid }}">
+        <input type="hidden" name="t" value="{{ t }}">
+        <button type="submit" class="btn btn-danger btn-full">ปฏิเสธ (ไม่ใช่ฉัน)</button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

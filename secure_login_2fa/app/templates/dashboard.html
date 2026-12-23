@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}แดชบอร์ด | SecureAuth Guard{% endblock %}
+{% block body %}
+<div class="dash-container">
+  <header class="dash-header">
+    <div class="brand brand-compact">
+      <div class="shield-badge">OK</div>
+      <div>
+        <h1>ยินดีต้อนรับ, {{ username }}</h1>
+        <p class="subtitle">เข้าสู่ระบบสำเร็จแล้ว • {{ email }}</p>
+      </div>
+    </div>
+    <div class="dash-actions">
+      <form method="post" action="/regenerate-backup-codes" class="inline-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit" class="btn btn-secondary">ดู/สร้างรหัสสำรอง 2FA</button>
+      </form>
+      <form method="post" action="/logout-all" class="inline-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit" class="btn btn-danger">ออกทุกอุปกรณ์</button>
+      </form>
+      <form method="post" action="/logout" class="inline-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit" class="btn btn-primary">ออกจากระบบ</button>
+      </form>
+    </div>
+  </header>
+
+  <section class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">ความปลอดภัย 2 ชั้น (2FA)</div>
+      <div class="stat-value"><span class="badge-ok">เปิดใช้งานแล้ว</span></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">รหัสสำรองคงเหลือ</div>
+      <div class="stat-value">{{ backup_remaining }} / 6 ชุด</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">อุปกรณ์ที่ออนไลน์</div>
+      <div class="stat-value">{{ active_sessions }} เครื่อง</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">IP ปัจจุบัน</div>
+      <div class="stat-value mono">{{ session_ip }}</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>ระบบความปลอดภัยที่เปิดใช้งาน</h2>
+    <div class="shield-list">
+      <div class="shield-item">
+        <strong>Argon2id + Timing Defense</strong>
+        เข้ารหัสรหัสผ่านปลอดภัยสูง และป้องกันการเดาชื่อผู้ใช้
+      </div>
+      <div class="shield-item">
+        <strong>2FA TOTP + Anti-Replay</strong>
+        ยืนยัน OTP 6 หลักแบบใช้ซ้ำไม่ได้ และรองรับสแกน QR จากมือถือ
+      </div>
+      <div class="shield-item">
+        <strong>Brute-Force &amp; Rate Limit</strong>
+        ล็อกบัญชีอัตโนมัติเมื่อกรอกผิด 5 ครั้ง และจำกัดความถี่ต่อ IP
+      </div>
+      <div class="shield-item">
+        <strong>CSRF, XSS &amp; Session Guard</strong>
+        ป้องกัน CSRF, คลิกแจ็กกิ้ง, SQL Injection และหมุน Session ใหม่ทุกครั้ง
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>ประวัติการเข้าสู่ระบบล่าสุด</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>เวลา</th>
+          <th>เหตุการณ์</th>
+          <th>รายละเอียด</th>
+          <th>IP</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for log in logs[:8] %}
+        <tr>
+          <td class="mono">{{ log.created_at | datetime }}</td>
+          <td class="mono">{{ log.event_type }}</td>
+          <td>{{ log.detail }}</td>
+          <td class="mono">{{ log.ip_address }}</td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="4">ยังไม่มีประวัติ</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}ตั้งค่า 2FA | SecureAuth Guard{% endblock %}
+{% block body %}
+<div class="page-center">
+  <div class="card">
+    <div class="brand">
+      <div class="shield-badge">QR</div>
+      <div>
+        <h1>ตั้งค่าความปลอดภัยสองชั้น (2FA)</h1>
+        <p class="subtitle">บัญชี: <strong>{{ username }}</strong></p>
+      </div>
+    </div>
+
+    {% if error %}
+      <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+
+    <p class="subtitle">
+      1. สแกน QR Code ด้วยแอป <strong>Google Authenticator</strong>, <strong>Authy</strong> หรือ <strong>Microsoft Authenticator</strong>
+    </p>
+
+    <div class="qr-wrapper">
+      <div class="qr-box">
+        <img src="{{ qr_uri }}" alt="TOTP QR Code" width="210" height="210">
+      </div>
+    </div>
+
+    <p class="subtitle">หรือกรอกรหัส Secret Key ด้วยตนเอง:</p>
+    <div class="secret-pill">
+      <span id="totp-secret-value">{{ manual_secret }}</span>
+      <button type="button" id="copy-secret-btn" class="btn btn-secondary">คัดลอก</button>
+    </div>
+
+    <form method="post" action="/setup-2fa" autocomplete="off">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+      <div class="form-group">
+        <label for="otp_code">2. กรอกรหัส OTP 6 หลักจากแอปเพื่อเปิดใช้งาน</label>
+        <input type="text" id="otp_code" name="otp_code" class="otp-input" required maxlength="6" inputmode="numeric" pattern="[0-9]{6}" placeholder="000000" autofocus>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full">ยืนยันและเปิดใช้งาน 2FA</button>
+    </form>
+
+    <div class="footer-links">
+      <form method="post" action="/logout" class="inline-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit" class="btn btn-secondary">ยกเลิกและออกจากระบบ</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
